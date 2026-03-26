@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora PRO de Cortes</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+    }
+
+    .container {
+      padding: 15px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 { text-align: center; }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-add { background: #22c55e; color: white; }
+    .btn-delete { background: #ef4444; color: white; }
+
+    .resultado {
+      margin-top: 10px;
+      background: #020617;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Calculadora PRO</h1>
+  <button class="btn-add" onclick="agregar()">➕ Agregar cálculo</button>
+  <div id="lista"></div>
+</div>
+
+<script>
+let contador = 0;
+
+function agregar() {
+  contador++;
+
+  let html = `
+    <div class="card" id="card${contador}">
+      
+      <select id="tipo${contador}">
+        <option value="v2">Ventana 2 hojas</option>
+        <option value="v3">Ventana 3 hojas</option>
+        <option value="v4">Ventana 4 hojas</option>
+        <option value="puerta">Puerta</option>
+        <option value="bano">Cortina de baño</option>
+      </select>
+
+      <input type="number" id="ancho${contador}" placeholder="Ancho">
+      <input type="number" id="alto${contador}" placeholder="Alto">
+
+      <button onclick="calcular(${contador})">Calcular</button>
+      <button class="btn-delete" onclick="eliminar(${contador})">Eliminar</button>
+
+      <div class="resultado" id="res${contador}"></div>
+    </div>
+  `;
+
+  document.getElementById("lista").insertAdjacentHTML("beforeend", html);
+}
+
+function calcular(id) {
+  let tipo = document.getElementById("tipo" + id).value;
+  let ancho = parseFloat(document.getElementById("ancho" + id).value);
+  let alto = parseFloat(document.getElementById("alto" + id).value);
+
+  if (!ancho || !alto) {
+    alert("Ingresa valores");
+    return;
+  }
+
+  let r = "";
+
+  // 🔹 VENTANA 2
+  if (tipo === "v2") {
+    r = `
+    <b>Ventana 2 hojas</b><br><br>
+    Riel (2): ${ancho}<br>
+    Jamba (2): ${alto - 0.8}<br>
+    Vertical (4): ${alto - 2.7}<br>
+    Horizontal (4): ${(ancho - 11)/2}<br>
+    Malla Alto (2): ${alto - 2.5}<br>
+    Malla Ancho (2): ${(ancho - 4.4)/2}<br>
+    Vidrio Alto (2): ${alto - 9}<br>
+    Vidrio Ancho (2): ${(ancho - 8.4)/2}
+    `;
+  }
+
+  // 🔹 VENTANA 3
+  if (tipo === "v3") {
+    r = `
+    <b>Ventana 3 hojas</b><br><br>
+    Riel (2): ${ancho}<br>
+    Jamba (2): ${alto - 0.8}<br>
+    Vertical (6): ${alto - 2.7}<br>
+    Horizontal (6): ${(ancho - 11)/3}<br>
+    Malla Alto (2): ${alto - 2.5}<br>
+    Malla Ancho (2): ${(ancho - 4.4)/3}<br>
+    Vidrio Alto (3): ${alto - 9}<br>
+    Vidrio Ancho (3): ${(ancho - 8.4)/3}
+    `;
+  }
+
+  // 🔹 VENTANA 4
+  if (tipo === "v4") {
+    r = `
+    <b>Ventana 4 hojas</b><br><br>
+    Riel (2): ${ancho}<br>
+    Jamba (2): ${alto - 0.8}<br>
+    Vertical (8): ${alto - 2.7}<br>
+    Horizontal (8): ${(ancho - 11)/4}<br>
+    Malla Alto (2): ${alto - 2.5}<br>
+    Malla Ancho (2): ${(ancho - 4.4)/4}<br>
+    Vidrio Alto (4): ${alto - 9}<br>
+    Vidrio Ancho (4): ${(ancho - 8.4)/4}
+    `;
+  }
+
+  // 🔹 PUERTA
+  if (tipo === "puerta") {
+    r = `
+    <b>Puerta</b><br><br>
+    Marco Alto (2): ${alto - 1}<br>
+    Marco Ancho (2): ${ancho}<br>
+    Hoja Vertical (2): ${alto - 3}<br>
+    Hoja Horizontal (2): ${ancho - 6}<br>
+    Vidrio Alto (1): ${alto - 10}<br>
+    Vidrio Ancho (1): ${ancho - 10}
+    `;
+  }
+
+  // 🔹 CORTINA DE BAÑO
+  if (tipo === "bano") {
+    r = `
+    <b>Cortina de Baño</b><br><br>
+    Riel (1): ${ancho}<br>
+    Vertical (2): ${alto - 2}<br>
+    Vidrio Alto (1): ${alto - 5}<br>
+    Vidrio Ancho (1): ${ancho - 5}
+    `;
+  }
+
+  document.getElementById("res" + id).innerHTML = r;
+}
+
+function eliminar(id) {
+  document.getElementById("card" + id).remove();
+}
+</script>
+
+</body>
+</html>
